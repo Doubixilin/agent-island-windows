@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.superpowers/
+
+src-tauri/target/
+src-tauri/binaries/
+tools/agent-island-bridge/target/
+
+*.log
+*.tmp
+*.tsbuildinfo
+
+.DS_Store
+Thumbs.db

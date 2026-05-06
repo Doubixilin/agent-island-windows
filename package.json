@@ -1,0 +1,33 @@
+{
+  "name": "agent-island",
+  "private": true,
+  "version": "0.1.4",
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:web": "vite",
+    "prepare:bridge": "node scripts/prepare-bridge.cjs --release",
+    "prepare:bridge:dev": "node scripts/prepare-bridge.cjs",
+    "build": "npm run prepare:bridge && tauri build",
+    "build:web": "tsc && vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "rust:test": "npm run prepare:bridge:dev && cargo test --manifest-path src-tauri/Cargo.toml",
+    "bridge:test": "cargo test --manifest-path tools/agent-island-bridge/Cargo.toml",
+    "verify": "npm run test && npm run rust:test && npm run bridge:test && npm run build"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@tauri-apps/api": "^2.2.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.0"
+  }
+}
